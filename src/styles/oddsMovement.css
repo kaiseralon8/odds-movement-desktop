@@ -1,0 +1,651 @@
+.oddsScreen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}
+
+.oddsSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}
+
+/* Match Card */
+.matchCard {
+  padding: var(--space-20) var(--space-20) 4px var(--space-20);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-height: 156px;
+}
+
+.matchCard__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-16);
+  border-bottom: 1px solid var(--border-secondary);
+}
+
+.matchCard__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: 14px;
+  letter-spacing: 0.07px;
+  color: var(--text-secondary);
+}
+
+.matchCard__sep {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.matchCard__breadcrumbCurrent {
+  color: var(--text-primary);
+}
+
+.matchCard__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.matchCard__iconBtn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  transition: color 160ms ease, opacity 160ms ease;
+}
+
+.matchCard__iconBtn svg {
+  display: block;
+}
+
+.matchCard__iconBtn:hover {
+  color: #fff;
+}
+
+.matchCard__teams {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--space-20);
+  align-items: center;
+  min-width: 0;
+}
+
+.matchCard__team {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.matchCard__team--home {
+  justify-content: flex-end;
+}
+
+.matchCard__team--away {
+  justify-content: flex-start;
+}
+
+.matchCard__teamName {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.matchCard__teamLogo {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.matchCard__teamLogo img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.matchCard__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.matchCard__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.matchCard__tagIcon {
+  display: inline-flex;
+  align-items: center;
+  color: #fde047;
+  filter: drop-shadow(0 0 4px rgba(253, 224, 71, 0.22));
+}
+
+.matchCard__date {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--text-primary);
+}
+
+.matchCard__time {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.matchCard__tabs {
+  display: flex;
+  gap: var(--space-12);
+  padding-top: var(--space-12);
+  padding-inline: var(--space-12);
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-top: 1px solid var(--border-secondary);
+}
+
+.matchCard__tab {
+  padding: 0;
+  padding-bottom: 0;
+  padding-inline: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.matchCard__tab:hover {
+  color: var(--text-primary);
+}
+
+.matchCard__tab--active {
+  color: #0a80f4;
+  border-bottom-color: #0a80f4;
+}
+
+.matchCard__tab:focus-visible {
+  outline: 2px solid rgba(0, 85, 254, 0.5);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .matchCard__teams {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+
+  .matchCard__team--home,
+  .matchCard__team--away {
+    justify-content: center;
+  }
+
+  .matchCard__team--away {
+    order: 3;
+  }
+
+  .matchCard__center {
+    order: 2;
+  }
+}
+
+.betTypeTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.betTypeTab {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+  background: var(--bg-primary);
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+}
+
+.betTypeTab:hover {
+  color: var(--text-primary);
+}
+
+.betTypeTab:focus-visible {
+  outline: 2px solid rgba(0, 85, 254, 0.5);
+  outline-offset: 2px;
+}
+
+.betTypeTab--active {
+  background: var(--bg-primary-3);
+  border-color: var(--icon-secondary-lighter);
+  color: var(--text-primary);
+}
+
+.oddsCardsRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-20);
+}
+
+@media (max-width: 720px) {
+  .oddsCardsRow {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+}
+
+.oddsCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-height: 156px;
+}
+
+.oddsCardButton {
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 120ms ease,
+    opacity 160ms ease;
+  background: var(--bg-primary-3);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-xs);
+  padding: var(--space-20);
+}
+
+.oddsCardButton::-moz-focus-inner {
+  border: 0;
+}
+
+.oddsCardButton:focus-visible {
+  outline: 2px solid rgba(0, 85, 254, 0.5);
+  outline-offset: 2px;
+}
+
+.oddsCardButton:hover,
+.oddsCardButton--emphasized {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border-secondary));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent),
+    0 0 22px color-mix(in srgb, var(--accent) 35%, transparent),
+    var(--shadow-xs);
+}
+
+.oddsCardButton:active {
+  transform: translateY(1px);
+}
+
+.oddsCardButton--selected {
+  border-color: color-mix(in srgb, var(--accent) 70%, var(--border-secondary));
+}
+
+.oddsCardButton--dimmed {
+  opacity: 0.35;
+}
+
+.oddsCard__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.oddsCard__labelWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.oddsCard__badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.oddsCard__heading {
+  font-size: 12px;
+  letter-spacing: 0.12px;
+  font-weight: 300;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+.oddsCard__changePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px 2px 6px;
+  border-radius: 6px;
+  background: var(--bg-primary);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow-xs);
+}
+
+.oddsCard__valueBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.oddsCard__value {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--text-primary);
+}
+
+.oddsCard__subLabel {
+  font-size: 12px;
+  letter-spacing: 0.12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+.oddsCard__hlPills {
+  display: flex;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+.oddsCard__hlPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 6px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12px;
+}
+
+.oddsCard__hlPill--low {
+  background: rgba(239, 68, 68, 0.3);
+  color: #f87171;
+}
+
+.oddsCard__hlPill--high {
+  background: rgba(34, 197, 94, 0.3);
+  color: #4ade80;
+}
+
+.chartCard {
+  padding: var(--space-16) 0;
+}
+
+.chartHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding-bottom: var(--space-12);
+  padding-left: var(--space-16);
+  padding-right: var(--space-16);
+}
+
+.chartHeader__title {
+  font-size: 12px;
+  letter-spacing: 0.12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  flex-wrap: wrap;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.legendDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.chartArea {
+  width: 100%;
+  height: 172px;
+  border-radius: 12px;
+  overflow: visible;
+  position: relative;
+}
+
+.chartWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.chartTooltip {
+  position: absolute;
+  top: 8px;
+  min-width: 120px;
+  padding: 8px 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--icon-secondary-lighter);
+  border-radius: var(--radius-card-sm);
+  box-shadow: var(--shadow-xs);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.chartTooltip__time {
+  font-size: 12px;
+  letter-spacing: 0.12px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.chartTooltip__time--prominent {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.chartTooltip__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chartTooltip__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.chartTooltip__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chartTooltip__label {
+  flex: 1;
+  font-size: 12px;
+  letter-spacing: 0.12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.chartTooltip__value {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.movementLogCard {
+  padding: var(--space-20);
+}
+
+.movementLogTitle {
+  font-size: 12px;
+  letter-spacing: 0.12px;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-16);
+}
+
+.movementList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.movementItem {
+  display: grid;
+  grid-template-columns: 12px 36px 1fr;
+  gap: var(--space-12);
+  align-items: center;
+  padding-bottom: var(--space-16);
+  border-bottom: 1px solid var(--border-secondary);
+}
+
+.movementItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.movementDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.movementLogoSlot {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.movementLogoSlot img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.movementMain {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.movementTopRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.movementTitle {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.07px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.movementSubtitle {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: var(--text-secondary);
+}
+
+.movementRightText {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(137, 148, 168, 0.8);
+  letter-spacing: 0.06px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 6px;
+  border-radius: var(--radius-pill);
+  border: 0.5px solid #22c55e;
+  background: rgba(34, 197, 94, 0.2);
+  color: var(--text-success);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  box-shadow: var(--shadow-xs);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.chip--danger {
+  gap: 4px;
+  padding: 2px 8px 2px 6px;
+  color: #ef4444;
+  border: 0.5px solid #ef4444;
+  background: rgba(239, 68, 68, 0.2);
+  box-shadow: 0px 1px 2px 0px rgba(10, 13, 18, 0.05);
+}
+
+.chipDangerIcon {
+  flex-shrink: 0;
+  display: block;
+}

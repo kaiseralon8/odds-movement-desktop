@@ -1,0 +1,38 @@
+:root {
+  --bg-primary: #000000;
+  --bg-primary-2: #131313;
+  --bg-primary-3: #191919;
+  --bg-secondary: #191c21;
+
+  --border-secondary: #272727;
+  --icon-secondary-lighter: #444954;
+
+  --text-primary: #eff1f3;
+  --text-secondary: #8994a8;
+
+  --text-brand: #0055fe;
+  --text-success: #22c55e;
+  --text-error: #ef4444;
+  --text-warning: #f59e0b;
+
+  --series-home: var(--text-brand);
+  --series-draw: #d2d2d2;
+  --series-away: var(--text-warning);
+
+  --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --radius-card: 16px;
+  --radius-card-sm: 8px;
+  --radius-pill: 999px;
+
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-32: 32px;
+
+  --shadow-xs: 0 1px 2px rgba(10, 13, 18, 0.05);
+
+  /* Fixed header — offset for main shell (approx.; bump in media queries when header stacks) */
+  --app-header-height: 81px;
+}

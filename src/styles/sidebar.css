@@ -1,0 +1,200 @@
+/* Layout: sidebar + main + right panel — desktop: side columns fixed height, center scrolls */
+.layoutWithSidebar {
+  display: grid;
+  grid-template-columns: 296px minmax(0, 1fr) 300px;
+  gap: var(--space-20);
+  align-items: stretch;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  /* Shared top inset below fixed header — left / center / right align here */
+  padding-top: var(--space-20);
+  box-sizing: border-box;
+}
+
+.layoutMain {
+  grid-column: 2;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Bottom inset inside the scroll area; top gap comes from .layoutWithSidebar */
+  padding: 0 0 var(--space-32);
+  box-sizing: border-box;
+  /* Hide scrollbar visually; keep scrolling + keyboard accessible */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.layoutMain::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Sidebar */
+.sidebar {
+  grid-column: 1;
+  width: 296px;
+  max-width: 100%;
+  height: 100%;
+  min-height: 0;
+  align-self: stretch;
+  background: var(--bg-primary);
+  border-right: 1px solid var(--border-secondary);
+  /* Horizontal inset only; vertical rhythm from .layoutWithSidebar */
+  padding: 0 var(--space-20) 0 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar__sportGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar__sportHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding: 8px 12px;
+  border-radius: var(--radius-card-sm);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  cursor: default;
+  /* Muted chevrons — not bright white */
+  --sidebar-ui-icon: #6d7484;
+}
+
+.sidebar__sportHeader--expanded {
+  background: var(--bg-secondary);
+}
+
+.sidebar__sportHeaderInner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.sidebar__sportIcon {
+  display: flex;
+  color: var(--sidebar-ui-icon, #6d7484);
+  flex-shrink: 0;
+}
+
+.sidebar__sportTitle {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.sidebar__caret {
+  flex-shrink: 0;
+  color: var(--sidebar-ui-icon, #6d7484);
+  opacity: 0.9;
+}
+
+.sidebar__countryList {
+  display: flex;
+  flex-direction: column;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.sidebar__country {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 44px;
+  padding: 8px 12px 8px 40px;
+  border-radius: var(--radius-card-sm);
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  cursor: default;
+}
+
+.sidebar__country--selected {
+  background: var(--bg-secondary);
+}
+
+.sidebar__flagImg {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 1px solid var(--border-secondary);
+  box-sizing: border-box;
+}
+
+.sidebar__countryLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebar__badge {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.12px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1100px) {
+  .layoutWithSidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex: 0 0 auto;
+    height: auto;
+    min-height: min-content;
+    overflow: visible;
+    gap: var(--space-20);
+  }
+
+  .layoutMain {
+    grid-column: unset;
+    overflow: visible;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .sidebar {
+    grid-column: unset;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border-secondary);
+    padding: var(--space-16);
+  }
+}
